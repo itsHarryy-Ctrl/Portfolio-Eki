@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@config "../tailwind.config.js";
+
+@layer base {
+  :root {
+    --selection-bg: #FFEEAA;
+    --selection-text: #131313;
+  }
+
+  * {
+    @apply selection:bg-gold selection:text-charcoal;
+    cursor: default;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-charcoal font-body antialiased overflow-x-hidden;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    background-size: 100px 100px;
+    background-repeat: repeat;
+    background-attachment: fixed;
+    opacity: 0.98;
+    cursor: none;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tighter;
+  }
+
+  a, button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-transparent text-cream font-body text-[18px] md:text-[24px] font-normal h-auto py-5 px-12 border border-cream/20 rounded-full transition-all duration-500 hover:bg-cream hover:text-charcoal hover:border-cream backdrop-blur-sm;
+  }
+
+  .btn-secondary {
+    @apply relative inline-block text-charcoal font-ui text-[12px] uppercase tracking-[0.3em] transition-colors duration-300 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-px after:bg-charcoal after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  .card-premium {
+    @apply bg-pure/40 backdrop-blur-md border border-creamAccent/50 rounded-[2rem] p-10 transition-all duration-500 hover:bg-pure/60 hover:shadow-2xl hover:shadow-charcoal/5;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-32 lg:py-48 px-6 md:px-12 lg:px-20;
+  }
+
+  .input-natural {
+    @apply bg-transparent border-b border-charcoal/10 py-5 text-xl font-body text-charcoal placeholder:text-muted/40 focus:outline-none focus:border-charcoal transition-all duration-300;
+  }
+}
+
+/* Custom Utilities for Natural Vibe */
+.text-balance {
+  text-wrap: balance;
+}
+
+.mask-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
